@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+
+# Node / Electron
+node_modules/
+dist/
+dist-electron/
+.vite/
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# scrcpy bundled jar (pull from upstream release)
+agent/vendor/scrcpy-server.jar
+
+# Per-site config — checked-in example only, real one is site-local
+agent/config.json

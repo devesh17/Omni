@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omni-agent"
+version = "0.1.0"
+description = "Omni remote test-device agent"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "websockets>=12",
+    "aiortc>=1.6",
+    "av>=11",
+    "pydantic>=2.6",
+    "typer>=0.9",
+    "rich>=13",
+]
+
+[project.scripts]
+omni-agent = "omni_agent.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["omni_agent*"]

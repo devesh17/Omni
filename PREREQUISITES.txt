@@ -1,0 +1,117 @@
+================================================================
+  Omni — Prerequisites
+================================================================
+
+What you need installed before you can run Omni successfully.
+There are two roles — install per the role(s) this PC will play.
+
+Roles:
+  AGENT PC   — the PC at a remote site (or your own PC for local mode)
+               with Android test phones plugged into it over USB.
+  LOCAL PC   — your office PC, where you open the Electron UI and
+               connect to one or more agents.
+
+A PC can be both (local mode = agent + UI on the same machine).
+
+
+----------------------------------------------------------------
+  1. AGENT PC
+----------------------------------------------------------------
+
+  [Required]
+  - Python 3.11 or newer
+      Windows:  https://www.python.org/downloads/  (tick "Add to PATH")
+      Verify:   python --version
+
+  - Android Platform Tools (adb)
+      Windows:  https://developer.android.com/tools/releases/platform-tools
+                Unzip and add the folder to PATH.
+      Verify:   adb version
+
+  - scrcpy-server.jar (version 2.4 recommended)
+      Download:  https://github.com/Genymobile/scrcpy/releases
+                 (grab the .jar from the release assets — NOT the full scrcpy zip)
+      Place at:  agent\vendor\scrcpy-server.jar
+      Without this, device control still works but the video tiles stay blank.
+
+  - Java runtime is NOT required on the PC; scrcpy-server runs on the
+    phone itself via Android's app_process.
+
+  [Required on each Android phone]
+  - Android 7.0 (API 24) or newer
+  - Developer options enabled
+  - USB debugging enabled
+  - USB cable that supports data (not charge-only)
+  - On first connect, accept the "Allow USB debugging?" prompt on the phone
+  - OEM USB driver installed on Windows (Samsung, Xiaomi, etc. each have their own)
+      Generic test:  adb devices   (should list the serial, status = "device")
+
+  [Recommended]
+  - For airplane-mode toggle on stock Android 6 and below, root is needed
+    (the `cmd connectivity airplane-mode` path requires Android 7+).
+  - For unattended dial-out from `make_call`, grant the dialer app phone
+    permission once manually so prompts don't block the action.
+
+
+----------------------------------------------------------------
+  2. LOCAL PC (the Electron UI)
+----------------------------------------------------------------
+
+  [Required]
+  - Node.js 20 or newer  (includes npm)
+      Windows:  https://nodejs.org/   (LTS installer)
+      Verify:   node --version
+                npm --version
+
+  - Windows 10/11, macOS 12+, or a modern Linux desktop.
+    Electron ships its own Chromium — you do NOT need a browser installed.
+
+
+----------------------------------------------------------------
+  3. NETWORK (if running agent and local on different PCs)
+----------------------------------------------------------------
+
+  - Agent port reachable from the local PC.
+      Default port: 8765/tcp  (WebSocket — control + WebRTC signaling)
+      Open in the agent PC's firewall:
+        netsh advfirewall firewall add rule name="Omni agent" dir=in action=allow protocol=TCP localport=8765
+
+  - WebRTC needs UDP for media. On a flat LAN this Just Works.
+    Behind symmetric NAT you'll need a TURN server (not bundled — coturn is
+    the usual choice). STUN is enough for most office networks and the app
+    is already configured to use Google's public STUN.
+
+
+----------------------------------------------------------------
+  4. ONE-TIME CONFIG ON THE AGENT PC
+----------------------------------------------------------------
+
+  Copy   agent\config.example.json   to   agent\config.json
+  Edit the values for this specific site:
+
+      node_id   — friendly name shown in the UI, e.g. "london-01"
+      port      — leave at 8765 unless you have a reason
+      token     — shared secret; the local app needs the same one
+
+  The agent reads config.json automatically on startup. CLI flags
+  passed to run.bat still override it if you need to.
+
+
+----------------------------------------------------------------
+  5. QUICK VERIFY
+----------------------------------------------------------------
+
+  On the agent PC:
+      python --version          ->  3.11.x or newer
+      adb version               ->  Android Debug Bridge ...
+      adb devices               ->  at least one "device" line
+      dir agent\vendor\scrcpy-server.jar   ->  file present
+
+  On the local PC:
+      node --version            ->  v20.x or newer
+      npm --version             ->  10.x or newer
+
+  Then:
+      agent\run.bat             (on the agent PC)
+      local\run.bat             (on the local PC)
+================================================================

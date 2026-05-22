@@ -1,0 +1,14 @@
+{
+  "_comment": "Copy this file to config.json on each remote PC and edit the values for that site. The agent auto-loads ./config.json (or <agent_dir>/config.json) on startup. CLI flags still win if you pass them, so the .bat default doesn't need to be touched.",
+
+  "node_id": "mypc-01",
+  "host": "0.0.0.0",
+  "port": 8765,
+  "token": "change-me-to-a-shared-secret",
+
+  "adb_path": "adb",
+  "scrcpy_server_version": "2.4",
+
+  "default_max_bitrate": 4000000,
+  "default_max_size": 1280
+}

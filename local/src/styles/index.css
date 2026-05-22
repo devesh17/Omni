@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    background-color: #0a0c10;
+    color: #e3e6ef;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  ::selection { background: rgba(91, 141, 239, 0.35); }
+  /* Subtle ambient grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle at 20% 0%, rgba(91, 141, 239, 0.06), transparent 40%),
+      radial-gradient(circle at 80% 100%, rgba(62, 207, 142, 0.04), transparent 40%);
+    z-index: 0;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply bg-ink-900/70 backdrop-blur border border-ink-700/60 rounded-lg;
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 px-3 py-1.5 text-sm rounded-md
+           bg-ink-700/60 hover:bg-ink-600/80 border border-ink-600/60
+           text-ink-100 transition-colors disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-accent-500 hover:bg-accent-400 border-accent-400 text-white;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent hover:bg-ink-700/60 border-transparent;
+  }
+  .btn-danger {
+    @apply btn bg-danger/80 hover:bg-danger border-danger/60 text-white;
+  }
+  .input {
+    @apply w-full px-3 py-2 text-sm rounded-md bg-ink-800/80 border border-ink-600
+           text-ink-100 placeholder-ink-400 focus:outline-none
+           focus:border-accent-500 focus:ring-1 focus:ring-accent-500/40 transition-colors;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium border;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(138, 147, 168, 0.3) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgba(138, 147, 168, 0.25);
+    border-radius: 4px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: rgba(138, 147, 168, 0.45);
+  }
+}
+
+/* Drag region for frameless Electron window */
+.titlebar-drag { -webkit-app-region: drag; }
+.titlebar-no-drag { -webkit-app-region: no-drag; }
